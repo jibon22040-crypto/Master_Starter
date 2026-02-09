@@ -1,0 +1,126 @@
+
+
+{% block title %}Sign Up{% endblock %}
+
+<style>
+    /* SIGNUP WRAPPER */
+    .signup-wrapper {
+        max-width: 450px;
+        margin: 50px auto;
+        background: linear-gradient(145deg, #0f172a, #020617);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        color: #e5e7eb;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .signup-wrapper h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #38bdf8;
+    }
+
+    .signup-wrapper form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .signup-wrapper label {
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #cbd5f5;
+    }
+
+    .signup-wrapper input {
+        padding: 10px 12px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 6px;
+        background: #1e293b;
+        color: #f1f5f9;
+        font-size: 14px;
+    }
+
+    .signup-wrapper input::placeholder {
+        color: #94a3b8;
+    }
+
+    .signup-wrapper button {
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background: #38bdf8;
+        color: #020617;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .signup-wrapper button:hover {
+        background: #0ea5e9;
+    }
+
+    .signup-wrapper .footer-text {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 14px;
+        color: #94a3b8;
+    }
+
+    /* BUBBLES */
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(56, 189, 248, 0.08);
+        backdrop-filter: blur(4px);
+        animation: float 8s infinite ease-in-out;
+        z-index: 0;
+    }
+
+    .bubble.one { width: 120px; height: 120px; top: -30px; right: -30px; animation-delay: 0s; }
+    .bubble.two { width: 180px; height: 180px; bottom: -60px; left: -60px; animation-delay: 3s; }
+    .bubble.three { width: 80px; height: 80px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 6s; }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+
+<div class="signup-wrapper">
+    <!-- Bubbles -->
+    <div class="bubble one"></div>
+    <div class="bubble two"></div>
+    <div class="bubble three"></div>
+
+    <h2>Create Account</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <label for="full_name">Full Name</label>
+        <input type="text" name="full_name" id="full_name" placeholder="Your full name" required>
+
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="Username" required>
+
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" placeholder="Email" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Password" required>
+
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p class="footer-text">
+        Already have an account? <a href="{% url 'Log_In' %}" style="color:#38bdf8;">Login</a>
+    </p>
+</div>
+

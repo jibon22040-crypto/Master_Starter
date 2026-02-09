@@ -1,0 +1,105 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+<br>
+
+{% block title %}{% endblock %}
+
+
+<style>
+    /* HOME WRAPPER */
+    .home-wrapper {
+        position: relative;
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        border-radius: 12px;
+        padding: 80px 40px;
+        overflow: hidden;
+        color: #e5e7eb;
+    }
+
+    /* TEXT CONTENT */
+    .home-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+    }
+
+    .home-content h1 {
+        font-size: 42px;
+        margin-bottom: 14px;
+        color: #38bdf8;
+    }
+
+    .home-content p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #cbd5f5;
+    }
+
+    .home-content .btn {
+        display: inline-block;
+        margin-top: 22px;
+    }
+
+    /* BUBBLES */
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(56, 189, 248, 0.08);
+        backdrop-filter: blur(4px);
+        animation: float 8s infinite ease-in-out;
+    }
+
+    .bubble.one {
+        width: 160px;
+        height: 160px;
+        top: -40px;
+        right: 60px;
+        animation-delay: 0s;
+    }
+
+    .bubble.two {
+        width: 220px;
+        height: 220px;
+        bottom: -60px;
+        right: 160px;
+        animation-delay: 2s;
+    }
+
+    .bubble.three {
+        width: 120px;
+        height: 120px;
+        bottom: 80px;
+        left: -40px;
+        animation-delay: 4s;
+    }
+
+    @keyframes float {
+        0%   { transform: translateY(0px); }
+        50%  { transform: translateY(-25px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+
+<div class="home-wrapper">
+    <!-- Bubbles -->
+    <div class="bubble one"></div>
+    <div class="bubble two"></div>
+    <div class="bubble three"></div>
+
+    <!-- Content -->
+    <div class="home-content">
+        <h1>Build. Think. Scale.</h1>
+        <p>
+            A clean Django-powered system where logic comes first.
+            Structured code, secure authentication, and scalable design
+            — everything starts from a strong base.
+        </p>
+
+        <a href="#" class="btn">Get Started</a>
+    </div>
+</div>
+
+
+
+{% endblock body %}
